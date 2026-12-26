@@ -1,223 +1,344 @@
-**Sign-Language-To-Text-and-Speech-Conversion**
+# Sign Language to Text Converter
 
-**ABSTRACT:** 
+A real-time Sign Language Recognition System using Computer Vision, Hand Gesture Detection, and Convolutional Neural Networks (CNN).
 
- Sign language is one of the oldest and most natural form of language for communication, hence we have come up with a real time method using neural networks for finger spelling based American sign language. Automatic human gesture recognition from camera images is an interesting topic for developing vision. We propose a convolution neural network (CNN) method to recognize hand gestures of human actions from an image captured by camera. The purpose is to recognize hand gestures of human task activities from a camera image. The position of hand and orientation are applied to obtain the training and testing data for the CNN. The hand is first passed through a filter and after the filter is applied where the hand is passed through a classifier which predicts the class of the hand gestures. Then the calibrated images are used to train CNN. 
- 
- 
- The Final Outcome Of Our Project...
- 
- https://user-images.githubusercontent.com/99630855/201496149-e7004402-16b2-4d72-8e1a-ff20c422c565.mp4
+The project aims to bridge communication gaps by recognizing hand gestures through a webcam and converting them into readable text. It uses image processing techniques and a pre-trained CNN model to classify hand gestures.
 
+---
 
+## Abstract
 
-**Introduction:**
+Sign language is an important means of communication for people with hearing and speech impairments. However, communication can become difficult when the other person does not understand sign language.
 
- American sign language is a predominant sign language Since the only disability D&M people have been communication related and they cannot use spoken languages hence the only way for them to communicate is through sign language. Communication is the process of exchange of thoughts and messages in various ways such as speech, signals, behavior and visuals. Deaf and dumb(D&M) people make use of their hands to express different gestures to express their ideas with other people. Gestures are the nonverbally exchanged messages and these gestures are understood with vision. This nonverbal communication of deaf and dumb people is called sign language. 
+This project presents a computer vision-based approach to recognizing hand gestures and translating them into text. The system captures hand movements through a webcam, processes the input using hand detection and image processing techniques, and uses a trained Convolutional Neural Network (CNN) model to recognize gestures.
 
-In our project we basically focus on producing a model which can recognise Fingerspelling based hand gestures in order to form a complete word by combining each gesture. The gestures we aim to train are as given in the image below. 
+The recognized gestures are converted into corresponding characters or text. The project also includes speech-related functionality using a text-to-speech library.
 
+The objective is to explore how computer vision and deep learning can be used to develop accessible and interactive communication systems.
 
-![Spanish_SL](https://user-images.githubusercontent.com/99630855/201489493-585ffe5c-f460-402a-b558-0d03370b4f92.jpg)
+---
 
-**Requirements:**
+## 1. Introduction
 
-More than 70 million deaf people around the world use sign languages to communicate. Sign language allows them to learn, work, access services, and be included in the communities.  
+Sign language uses hand gestures, facial expressions, and body movements to communicate information. Among different sign languages, American Sign Language (ASL) uses specific hand configurations to represent alphabets, words, and expressions.
 
-It is hard to make everybody learn the use of sign language with the goal of ensuring that people with disabilities can enjoy their rights on an equal basis with others. 
+Manual communication can create challenges when people unfamiliar with sign language interact with individuals who rely on it.
 
-So, the aim is to develop a user-friendly human computer interface (HCI) where the computer understands the American sign language This Project will help the dumb and deaf people by making their life easy. 
+This project focuses on fingerspelling-based hand gesture recognition. It uses a webcam as the input device and computer vision techniques to identify hand gestures.
 
+The system processes the captured hand image and predicts the corresponding character using a pre-trained CNN model. By combining recognized characters, the system can help form text from hand gestures.
 
-**Objective:**
-To create a computer software and train a model using CNN which takes an image of hand gesture of American Sign Language and shows the output of the particular sign language in text format converts it into audio format. 
+## 2. Objectives
 
+The major objectives of this project are:
 
-**Scope:**
-This System will be Beneficial for Both Dumb/Deaf People and the People Who do not understands the Sign Language. They just need to do that with sign Language gestures and this system will identify what he/she is trying to say after identification it gives the output in the form of Text as well as Speech format. 
+- To recognize hand gestures using a webcam.
+- To detect and track hand movements through computer vision.
+- To process hand images for gesture classification.
+- To use a pre-trained CNN model for recognizing hand gesture patterns.
+- To convert recognized gestures into readable text.
+- To explore text-to-speech functionality for audio output.
+- To understand the practical application of deep learning in assistive technology.
 
-**Modules:**
+## 3. Scope and Motivation
 
-**Data Acquisition :**
+The project explores a vision-based sign language recognition approach that does not require specialized gloves or additional wearable hardware.
 
-The different approaches to acquire data about the hand gesture can be done in the following ways: 
+A standard webcam is used to capture hand gestures, making the system relatively accessible and easy to experiment with.
 
-It uses electromechanical devices to provide exact hand configuration, and position. Different glove-based approaches can be used to extract information. But it is expensive and not user friendly. 
+Potential applications include:
 
-In vision-based methods, the computer webcam is the input device for observing the information of hands and/or fingers. The Vision Based methods require only a camera, thus realizing a natural interaction between humans and computers without the use of any extra devices, thereby reducing costs.  The main challenge of vision-based hand detection ranges from coping with the large variability of the human hand’s appearance due to a huge number of hand movements, to different skin-color possibilities as well as to the variations in viewpoints, scales, and speed of the camera capturing the scene. 
+- Assistive communication systems.
+- Human-computer interaction.
+- Educational tools for learning sign language.
+- Computer vision-based gesture recognition.
+- Further development of accessible communication technologies.
 
- 
-![Screenshot (224)](https://user-images.githubusercontent.com/99630855/201489523-0804652e-1a38-4242-ad69-8bfafb25f55a.png)
+**Note:** This implementation focuses on gesture-based alphabet recognition and should not be considered a complete natural sign language translation system.
 
- 
+---
 
-**Data pre-processing and Feature extraction:**
+## 4. System Architecture and Workflow
 
-In this approach for hand detection, firstly we detect hand from image that is acquired by webcam and for detecting a hand we used media pipe library which is used for image processing. So, after finding the hand from image we get the region of interest (Roi) then we cropped that image and convert the image to gray image using OpenCV library after we applied the gaussian blur .The filter can be easily applied using open computer vision library also known as OpenCV. Then we converted the gray image to binary image using threshold and Adaptive threshold methods. 
+The system follows a sequence of image acquisition, hand detection, image processing, gesture classification, and output generation.
 
-We have collected images of different signs of different angles  for sign letter A to Z. 
+### Working Workflow
 
- ![fdfScreenshot (227)](https://user-images.githubusercontent.com/99630855/201489564-04b0416d-f976-4946-80d3-01bab6897ce3.png) 
+1. **Image Acquisition:** The webcam captures the user's hand gestures.
+2. **Hand Detection:** The hand is detected from the captured frame using the hand-tracking functionality.
+3. **Image Processing:** The detected hand region is processed to prepare it for classification.
+4. **Feature Representation:** The hand gesture is represented in a form suitable for the trained model.
+5. **Gesture Classification:** The pre-trained CNN model predicts the gesture class.
+6. **Text Generation:** The predicted gesture is mapped to its corresponding character.
+7. **Output:** Recognized characters are displayed as text, with speech functionality included in the implementation.
 
-- in this method there are many loop holes like your hand must be ahead of clean soft background and that is in proper lightning condition then only this method will give good accurate results but in real world we dont get good background everywhere and we don’t get good lightning conditions too. 
+### System Flow
 
-So to overcome this situation we try different approaches then we reached at one interesting solution in which firstly we detect hand from frame using mediapipe and get the hand landmarks of hand present in that image then we draw and connect those landmarks in simple white image  
+```text
+       Webcam Input
+            |
+            v
+       Hand Detection
+            |
+            v
+      Image Processing
+            |
+            v
+    Gesture Representation
+            |
+            v
+      Trained CNN Model
+            |
+            v
+     Gesture Classification
+            |
+            v
+      Character Mapping
+            |
+            v
+       Text Generation
+            |
+            v
+      Text / Speech Output
+```
 
-Mediapipe Landmark System: 
+---
 
-![2410344](https://user-images.githubusercontent.com/99630855/201489741-3649959e-df4d-4c32-898a-8f994be92ca2.png)
+## 5. Data Acquisition and Image Processing
 
-![a12](https://user-images.githubusercontent.com/99630855/201490095-96402d48-b289-4ff3-9738-ed99ffcffca6.jpg)
+Image acquisition is the first stage of a vision-based gesture recognition system.
 
-![a23](https://user-images.githubusercontent.com/99630855/201490105-87b17583-45c5-4e3b-82d1-0c9a6f98fc55.jpg)
+The webcam captures images containing hand gestures. These images are processed to identify the hand and extract useful visual information.
 
-![7](https://user-images.githubusercontent.com/99630855/201490124-dc41d7ad-313f-47b7-b50c-0f9db3155e0d.jpg)
+### Hand Detection
 
-![b11](https://user-images.githubusercontent.com/99630855/201490119-55ff1b2d-1826-4bc6-994e-8c8c528c8c35.jpg)
+The implementation uses the HandDetector functionality provided by the `cvzone` hand-tracking module.
 
-![b16](https://user-images.githubusercontent.com/99630855/201490122-46d87005-ccb6-46ac-9dcf-185a569d6958.jpg)
+Hand detection helps identify the hand region in the camera frame and provides information required for subsequent processing.
 
-![127](https://user-images.githubusercontent.com/99630855/201490130-b0aae39b-a623-4cf8-b41d-0611c02637ed.jpg)
- 
+### Image Processing
 
-Now we get this landmark points and draw it in plain white background using opencv library 
+The captured image is processed using OpenCV.
 
--By doing this we tackle the situation of background and lightning conditions because the mediapipe labrary will give us landmark points in any background and mostly in any lightning conditions. 
+Image processing helps prepare the input for gesture recognition by working with the detected hand region and the required image representation.
 
+The project also includes a white background image (`white.jpg`) used by the prediction implementation.
 
-![2022-10-31](https://user-images.githubusercontent.com/99630855/201489669-1b262755-23f8-4e02-91ba-393aa6482620.png)
-![2022-10-31 (1)](https://user-images.githubusercontent.com/99630855/201489673-08a8dad8-30a4-426a-8f62-02190416191d.png)
+---
 
- ![hhee2022-10-31 (2)](https://user-images.githubusercontent.com/99630855/201496302-f67b360a-1ef5-4486-8ff7-cc56cee30b97.png)
+## 6. Gesture Classification Using CNN
 
+A Convolutional Neural Network (CNN) is a deep learning architecture commonly used for image classification and computer vision applications.
 
--we have collected 180 skeleton images of Alphabets from A to Z 
+CNNs automatically learn visual patterns from images through multiple layers.
 
-**Gesture Classification :**
+### Main CNN Components
 
-**Convolutional Neural Network (CNN)**
+**1. Convolutional Layer**
 
-CNN is a class of neural networks that are highly useful in solving computer vision problems. They found inspiration from the actual perception of vision that takes place in the visual cortex of our brain. They make use of a filter/kernel to scan through the entire pixel values of the image and make computations by setting appropriate weights to enable detection of a specific feature. CNN is equipped with layers like convolution layer, max pooling layer, flatten layer, dense layer, dropout layer and a fully connected neural network layer. These layers together make a very powerful tool that can identify features in an image. The starting layers detect low level features that gradually begin to detect more complex higher-level features 
+Extracts visual features such as edges, shapes, and patterns using learnable filters.
 
- 
+**2. Activation Function**
 
-Unlike regular Neural Networks, in the layers of CNN, the neurons are arranged in 3 dimensions: width, height, depth. 
+Introduces non-linearity into the network, allowing it to learn complex patterns.
 
-The neurons in a layer will only be connected to a small region of the layer (window size) before it, instead of all of the neurons in a fully-connected manner. 
+**3. Pooling Layer**
 
-Moreover, the final output layer would have dimensions(number of classes), because by the end of the CNN architecture we will reduce the full image into a single vector of class scores. 
+Reduces the spatial dimensions of feature maps and helps decrease computational requirements.
 
-CNN 
+**4. Flatten Layer**
 
-**Convolutional Layer:**
+Converts multidimensional feature maps into a one-dimensional representation.
 
-In convolution layer I have taken a small window size [typically of length 5*5] that extends to the depth of the input matrix. 
+**5. Fully Connected Layer**
 
-The layer consists of learnable filters of window size. During every iteration I slid the window by stride size [typically 1], and compute the dot product of filter entries and input values at a given position. 
+Uses the extracted features to perform classification.
 
-As I continue this process well create a 2-Dimensional activation matrix that gives the response of that matrix at every spatial position. 
+**6. Output Layer**
 
-That is, the network will learn filters that activate when they see some type of visual feature such as an edge of some orientation or a blotch of some colour. 
-![cnn](https://user-images.githubusercontent.com/99630855/201490154-1416d8ad-c7df-42a2-a296-5d56bad1d5c5.png)
+Produces class scores used to determine the predicted gesture.
 
-**Pooling Layer:**
+### Model Used
 
-We use pooling layer to decrease the size of activation matrix and ultimately reduce the learnable parameters. 
+The repository contains a pre-trained CNN model:
 
-There are two types of pooling: 
+`cnn8grps_rad1_model.h5`
 
-   **a. Max Pooling:**
+The model is loaded using Keras and used by the prediction script to classify hand gestures.
 
-In max pooling we take a window size [for example window of size 2*2], and only taken the maximum of 4 values. 
+The model filename indicates an eight-group classification approach. The implementation uses the trained model rather than training a new model during normal prediction execution.
 
-Well lid this window and continue this process, so well finally get an activation matrix half of its original Size. 
+---
 
-  **b. Average Pooling:** 
+## 7. Text and Speech Output
 
-In average pooling we take average of all Values in a window. 
+After gesture classification, the predicted class is processed to obtain the corresponding character.
 
-pooling 
+Recognized characters can be combined to form text.
 
-![pooling](https://user-images.githubusercontent.com/99630855/201490158-22a8a043-c2fe-4082-8fb5-a6c173061b58.jpg)
+The project also includes text-to-speech functionality using the `pyttsx3` Python library, which provides speech synthesis.
 
-**Fully Connected Layer:**
+This allows the implementation to explore both visual text output and audio-based communication.
 
-In convolution layer neurons are connected only to a local region, while in a fully connected region, well connect the all the inputs to neurons. 
+---
 
-Fully Connected Layer 
+## 8. Technologies and Libraries Used
 
-![fullyConnectedLayer](https://user-images.githubusercontent.com/99630855/201490169-00b17306-e355-4d2e-88e5-3fbd4c7b3f17.png)
- 
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| OpenCV | Image processing and webcam input |
+| TensorFlow / Keras | Loading and using the trained CNN model |
+| NumPy | Numerical operations |
+| cvzone | Hand detection and tracking |
+| Tkinter | Graphical user interface |
+| Pillow | Image handling |
+| PyEnchant | Dictionary-based word support |
+| pyttsx3 | Text-to-speech functionality |
 
-The preprocessed 180 images/alphabet will feed the keras CNN model.  
+---
 
-Because we got bad accuracy in 26 different classes thus, We divided whole 26 different alphabets into 8 classes in which every class contains similar alphabets: 
-[y,j] 
+## 9. Hardware and Software Requirements
 
-[c,o] 
+### Hardware Requirements
 
-[g,h] 
+- Laptop or desktop computer.
+- Webcam.
+- Minimum 4 GB RAM recommended.
 
-[b,d,f,I,u,v,k,r,w] 
+### Software Requirements
 
-[p,q,z] 
+- Windows operating system.
+- Python 3.10.
+- Visual Studio Code or PyCharm.
+- Required Python libraries.
 
-[a,e,m,n,s,t] 
+---
 
-All the gesture labels will be assigned with a  
+## 10. Installation and Execution
 
-probability. The label with the highest probability will treated to be the predicted label. 
+### Step 1: Clone the Repository
 
-So when model will classify [aemnst] in one single class using mathematical operation on hand landmarks we will classify further into single alphabet a or e or m or n or s or t. 
+```bash
+git clone https://github.com/PreetiGautam23/Sign-Language-to-Text-Converter.git
+```
 
--Finally, we got **97%** Accuracy (with and without clean background and proper lightning conditions) through our method. And if the background is clear and there is good lightning condition then we got even **99%** accurate results 
+### Step 2: Navigate to the Project Directory
 
-![2022-11-01 (2)](https://user-images.githubusercontent.com/99630855/201489689-3adeacf0-ca19-471d-8942-cf7effc6296a.png)
-![2022-11-01 (3)](https://user-images.githubusercontent.com/99630855/201489695-d14822c4-3a48-41c3-9cde-8fac4d835f65.png)
-![2022-11-01 (4)](https://user-images.githubusercontent.com/99630855/201489697-168c8ca3-e4b3-4fc5-9e3a-97b239971c27.png)
-![2022-11-01 (5)](https://user-images.githubusercontent.com/99630855/201489700-78b38657-16c0-45ac-88ec-ef06ada7870e.png)
+```bash
+cd Sign-Language-to-Text-Converter
+```
 
-**Text To Speech Translation:**
+### Step 3: Create a Virtual Environment
 
-The model translates known gestures into words. we have used pyttsx3 library to convert the recognized words into the appropriate speech. The text-to-speech output is a simple workaround, but it's a useful feature because it simulates a real-life dialogue. 
+```bash
+python -m venv venv
+```
 
-**Project Requirements :**
+Activate it on Windows:
 
-**Hardware Requirement:**
+```bash
+venv\Scripts\activate
+```
 
-Webcam 
+### Step 4: Install Dependencies
 
-**Software Requirement:**
+```bash
+pip install numpy opencv-python tensorflow keras cvzone pillow pyttsx3 pyenchant
+```
 
-Operating System: Windows 8 and Above 
+Depending on your Windows setup, PyEnchant may also require the underlying Enchant library.
 
-IDE: PyCharm 
+### Step 5: Run the Project
 
-Programming Language: Python 3.9 5 
+For the main prediction implementation:
 
-Python libraries: OpenCV, NumPy, Keras,mediapipe,Tensorflow 
+```bash
+python final_pred.py
+```
 
+Make sure that:
+- Your webcam is connected and accessible.
+- The trained model file is present in the project directory.
+- The required Python dependencies are installed.
 
-**System Diagrams:**
+---
 
+## 11. Project Structure
 
-**System Flowchart:**
+```text
+Sign-Language-to-Text-Converter/
+│
+├── camera_test.py
+│
+├── data_collection_binary.py
+├── data_collection_final.py
+│
+├── final_pred.py
+├── prediction_wo_gui.py
+│
+├── cnn8grps_rad1_model.h5
+├── white.jpg
+│
+├── README.md
+└── .gitignore
+```
 
-![system flowchart](https://user-images.githubusercontent.com/99630855/201490238-224f65aa-071f-473a-8c23-a9d60e0a47d8.png)
+### File Description
 
+| File | Description |
+|---|---|
+| `camera_test.py` | Webcam testing |
+| `data_collection_binary.py` | Binary image data collection |
+| `data_collection_final.py` | Additional gesture data collection |
+| `final_pred.py` | Main gesture prediction implementation |
+| `prediction_wo_gui.py` | Prediction implementation without the GUI |
+| `cnn8grps_rad1_model.h5` | Pre-trained CNN model |
+| `white.jpg` | White background image used in prediction |
 
-**Use-case diagram:**
+---
 
-![Untitled Diagram drawio](https://user-images.githubusercontent.com/99630855/201490218-85f4c194-0496-4dfb-b920-e486256bd6b7.png)
- 
-**DFD diagram:**
+## 12. Limitations and Future Enhancements
 
-![Flowcharts (2)](https://user-images.githubusercontent.com/99630855/201490221-f543fa6d-75ba-4db0-bc35-ee8c06e25018.png)
-![Flowcharts (1)](https://user-images.githubusercontent.com/99630855/201490226-966bcc44-8149-433d-ab3b-b0a23deb1c91.png)
- 
+### Current Limitations
 
-**Sequence diagram:**
+- Recognition performance can depend on camera quality and hand visibility.
+- Hand positioning and movement may affect classification.
+- The implementation focuses on gesture-based recognition rather than complete sentence-level sign language translation.
+- The current model is pre-trained and its performance has not been independently benchmarked in this repository.
 
-![sequence2](https://user-images.githubusercontent.com/99630855/201490230-b903c365-7a4c-4972-8268-5687060b9cd0.png)
+### Future Enhancements
 
- 
+- Support for a larger vocabulary of sign language gestures.
+- Improved recognition under different lighting and background conditions.
+- Better handling of continuous hand movements.
+- Real-time sentence formation and improved text processing.
+- Integration with a web-based interface.
+- Support for additional sign languages.
+
+---
+
+## 13. Learning Outcomes
+
+Working with this project provides exposure to:
+
+- Computer vision and image processing.
+- Real-time webcam integration using OpenCV.
+- Hand detection and gesture recognition.
+- CNN-based image classification.
+- Loading and using pre-trained deep learning models.
+- Python application development.
+- Text-to-speech integration.
+
+---
+
+## 14. Acknowledgement
+
+This repository is an adaptation and learning-oriented organization of an existing Sign Language to Text and Speech Conversion project.
+
+Credit for the original implementation, model, and associated work belongs to the respective original contributors.
+
+Original project source: [Sign Language to Text and Speech Conversion](https://github.com/Devansh-47/Sign-Language-To-Text-and-Speech-Conversion)
+
+---
+
