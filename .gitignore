@@ -1,0 +1,5 @@
+venv310/
+.idea/
+AtoZ_3.1/
+__pycache__/
+*.pyc
